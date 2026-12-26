@@ -1,28 +1,45 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Materiais gratuitos | Negócios Digitais</title>
-<style>*{box-sizing:border-box;margin:0}body{background:#0d1117;color:#eef3f8;font-family:system-ui,"Segoe UI",sans-serif;line-height:1.5;padding:28px 18px 60px}main{max-width:680px;margin:0 auto;display:grid;gap:16px}header{font-weight:700;color:#7dc9bf}h1{font-size:clamp(25px,6.4vw,36px);line-height:1.15}h2{font-size:19px;line-height:1.3}p{color:#aab7c7}.c{background:#161d28;border:1px solid #263142;border-radius:16px;padding:20px;display:grid;gap:12px}.g{padding:26px 22px}.b{display:flex;flex-wrap:wrap;gap:10px}button,.a{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;min-height:48px;background:#7dc9bf;color:#07211d;cursor:pointer;text-decoration:none}button.s{background:#263142;color:#eef3f8}button:hover,.a:hover{filter:brightness(1.1)}button:focus-visible,.a:focus-visible{outline:3px solid #fff;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Consolas,monospace;background:#0d1117;border-radius:12px;padding:14px;max-height:320px;overflow:auto}</style></head>
-<body><main><header>Negócios Digitais</header><div id="r"><p>Carregando...</p></div></main>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1117"><title>Materiais gratuitos</title>
+<link rel="icon" type="image/png" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>:root{--accent:#7cc6bd;--accent-rgb:124, 198, 189;--accent-2:#a9dcd5;--on-accent:#0b1220}
+.entrega{max-width:760px;margin:0 auto;gap:20px}.entrega .mt-destaque{grid-template-columns:1fr}.entrega .arte{min-height:290px}.acoes{display:flex;flex-wrap:wrap;gap:8px}
+a.mt-topo{text-decoration:none}@media(max-width:760px){.entrega .txt .acoes .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}main.wrap{padding-bottom:48px!important}}</style></head>
+<body><header class="topbar"><div class="wrap"><a class="brand" href="./"><img src="logo.png" alt=""><span>Negócios<b>Digitais</b> <span class="dim small" style="font-weight:600">Membros</span></span></a></div></header>
+<main class="wrap" style="padding:26px 18px 80px"><div id="r" class="stack" style="gap:26px"><div class="center dim">Carregando...</div></div></main>
 <script>
 var U="https://rjwrzrhnkrhgfllexjul.supabase.co",K="sb_publishable_f_eT0tnBepcBSv-tHLLfaQ_LflR_y-r",H={apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"};
-var r=document.getElementById("r");r.style.cssText="display:grid;gap:16px";
+var ICONE={pdf:"PDF",prompt:"</>",aula:"▶",modelo:"▦"},TIPO={pdf:"PDF",prompt:"PROMPT",aula:"AULA",modelo:"MODELO"};
+var r=document.getElementById("r");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function post(p,b){return fetch(U+p,{method:"POST",headers:H,body:JSON.stringify(b)}).then(function(x){if(!x.ok)throw 0;return x.json()})}
 function prompts(t){t=(t||"").trim();if(!t)return[];if(!/^###\s/m.test(t))return[{n:"",t:t}];return t.split(/^###\s+/m).map(function(b){b=b.trim();var i=b.indexOf("\n");return i<0?{n:b,t:""}:{n:b.slice(0,i).trim(),t:b.slice(i+1).trim()}}).filter(function(p){return p.t})}
 function web(l){return /^https?:\/\//.test(l||"")}
-function cartao(m,grande){
-  var c=el("section","c"+(grande?" g":""));c.appendChild(el(grande?"h1":"h2","",m.title));if(m.description)c.appendChild(el("p","",m.description));
-  var b=el("div","b");c.appendChild(b);
-  if(m.file_path){var d=el("button","","Baixar grátis");b.appendChild(d);d.onclick=function(){d.disabled=true;d.textContent="Abrindo...";
-    post("/storage/v1/object/sign/materiais/"+encodeURIComponent(m.file_path),{expiresIn:600}).then(function(x){location.href=U+"/storage/v1"+x.signedURL+"&download="}).catch(function(){alert("Não consegui abrir o arquivo. Tente de novo em instantes.")}).finally(function(){d.disabled=false;d.textContent="Baixar grátis"})}}
-  [[m.video_url,"Assistir"],[m.link_url,"Abrir"]].forEach(function(v){if(web(v[0])){var a=el("a","a",v[1]);a.href=v[0];a.target="_blank";a.rel="noreferrer";b.appendChild(a)}});
-  if(!grande&&!m.file_path&&m.prompt_text){var v=el("a","a","Ver os prompts");v.href="?k="+m.slug;b.appendChild(v)}
-  if(grande)prompts(m.prompt_text).forEach(function(p){if(p.n)c.appendChild(el("h2","",p.n));c.appendChild(el("pre","",p.t));var k=el("button","s","Copiar");c.appendChild(k);k.onclick=function(){navigator.clipboard.writeText(p.t).then(function(){k.textContent="Copiado";setTimeout(function(){k.textContent="Copiar"},2000)})}});
-  if(!b.childNodes.length)b.remove();return c}
+function kind(m){return ICONE[m.kind]?m.kind:"pdf"}
+function acoes(m,grande){
+  var b=el("div","acoes"),forte="btn small primary";
+  if(m.file_path){var d=el("button",forte,"Baixar");b.appendChild(d);d.onclick=function(){d.disabled=true;d.textContent="Abrindo...";
+    post("/storage/v1/object/sign/materiais/"+encodeURIComponent(m.file_path),{expiresIn:600}).then(function(x){location.href=U+"/storage/v1"+x.signedURL+"&download="}).catch(function(){alert("Não consegui abrir o arquivo. Tente de novo em instantes.")}).finally(function(){d.disabled=false;d.textContent="Baixar"})}}
+  [[m.video_url,"Assistir"],[m.link_url,"Abrir"]].forEach(function(v){if(web(v[0])){var a=el("a",forte,v[1]);a.href=v[0];a.target="_blank";a.rel="noreferrer";b.appendChild(a)}});
+  if(!grande&&prompts(m.prompt_text).length){var v=el("a","btn small"+(b.childNodes.length?" ghost":" primary"),"Ver o prompt");v.href="?k="+encodeURIComponent(m.slug);b.appendChild(v)}
+  return b}
+function entrega(m){
+  var s=el("div","stack entrega"),d=el("div","mt-destaque"),a=el("div","arte t-"+kind(m)),f=el("div","folha");
+  f.appendChild(el("b","",m.title));["","c","l","","c"].forEach(function(c){f.appendChild(el("span",c))});a.appendChild(f);d.appendChild(a);
+  var t=el("div","txt stack");t.appendChild(el("span","mt-sel","SEU MATERIAL ESTÁ PRONTO"));t.appendChild(el("h2","",m.title));if(m.description)t.appendChild(el("p","dim",m.description));
+  var b=acoes(m,true);if(b.childNodes.length)t.appendChild(b);
+  prompts(m.prompt_text).forEach(function(p){var g=el("div","stack");g.style.gap="8px";var l=el("div","row between");l.style.flexWrap="wrap";l.appendChild(el("b","",p.n||"Prompt"));
+    var k=el("button","btn small primary","Copiar"+(p.n?" "+p.n:""));l.appendChild(k);k.onclick=function(){navigator.clipboard.writeText(p.t).then(function(){k.textContent="✓ Copiado";setTimeout(function(){k.textContent="Copiar"+(p.n?" "+p.n:"")},2000)})};g.appendChild(l);g.appendChild(el("pre","mt-prompt",p.t));t.appendChild(g)});
+  d.appendChild(t);s.appendChild(d);return s}
+function card(m){
+  var c=el("div","mt-card"),t=el("a","mt-topo t-"+kind(m));t.href="?k="+encodeURIComponent(m.slug);t.setAttribute("aria-label",m.title);t.appendChild(el("span","mt-tipo",TIPO[kind(m)]));
+  if(Date.now()-new Date(m.created_at)<7*864e5)t.appendChild(el("span","mt-tag novo","NOVO"));t.appendChild(document.createTextNode(ICONE[kind(m)]));c.appendChild(t);
+  var b=el("div","mt-corpo");b.appendChild(el("h4","",m.title));b.appendChild(el("p","",m.description));b.appendChild(acoes(m,false));c.appendChild(b);return c}
 var k=new URLSearchParams(location.search).get("k")||"";
 post("/rest/v1/rpc/listar_materiais",{}).then(function(l){
   l=l.filter(function(m){return m.liberado});r.textContent="";
-  var m=l.find(function(x){return x.slug===k});
-  if(m){document.title=m.title;r.appendChild(cartao(m,true))}else{r.appendChild(el("h1","","Materiais gratuitos"));r.appendChild(el("p","","Abra e baixe direto, sem criar conta."))}
-  var o=l.filter(function(x){return x!==m});if(m&&o.length)r.appendChild(el("h2","","Mais materiais gratuitos"));
-  o.forEach(function(x){r.appendChild(cartao(x,false))});
-}).catch(function(){r.textContent="";r.appendChild(el("p","","Não consegui carregar agora. Atualize a página em instantes."))});
+  var m=l.find(function(x){return x.slug===k}),o=l.filter(function(x){return x!==m});
+  if(m){document.title=m.title;r.appendChild(entrega(m))}else{var c=el("div"),h=el("h1","","Materiais");h.style.fontSize="36px";c.appendChild(h);c.appendChild(el("p","dim","PDFs, prompts e modelos gratuitos para baixar."));r.appendChild(c)}
+  if(o.length){var w=el("div","stack");w.style.cssText="gap:16px;width:100%"+(m?";max-width:760px;margin:0 auto":"");if(m){var h2=el("h2","","Mais materiais gratuitos");h2.style.fontSize="22px";w.appendChild(h2)}var g=el("div","mt-grade");o.forEach(function(x){g.appendChild(card(x))});w.appendChild(g);r.appendChild(w)}
+}).catch(function(){r.textContent="";r.appendChild(el("div","card pad dim","Não consegui carregar agora. Atualize a página em instantes."))});
 </script></body></html>
